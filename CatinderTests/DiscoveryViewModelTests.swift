@@ -129,4 +129,53 @@ final class DiscoveryViewModelTests: XCTestCase {
         await model.waitForIdle()
         XCTAssertEqual(model.currentCat?.id, "milo")
     }
+
+    func testSelectRequestsForFilterAndPersists() async {
+        let service = StubService()
+        service.results = [.success(milo), .success(luna)]
+        let settings = SettingsStore(defaults: defaults)
+        let model = DiscoveryViewModel(service: service, settings: settings)
+        model.start()
+        await Task.yield()
+        service.finishPending()
+        await model.waitForIdle()
+
+        model.select(.siamese)
+        await Task.yield()
+        XCTAssertEqual(service.calls, [nil, "siamese"])
+        service.finishPending()
+        await model.waitForIdle()
+        XCTAssertEqual(model.currentCat, luna)
+        XCTAssertEqual(SettingsStore(defaults: defaults).filter, .siamese)
+    }
+
+    func testSelectIgnoredWhileLoadingOrSameFilter() async {
+        let service = StubService()
+        service.results = [.success(milo)]
+        let model = makeModel(service)
+        model.start()
+        model.select(.tabby)                 // loading -> ignored
+        XCTAssertEqual(model.filter, .all)
+        await Task.yield()
+        service.finishPending()
+        await model.waitForIdle()
+        model.select(.all)                   // same filter -> ignored
+        XCTAssertEqual(service.calls.count, 1)
+    }
+
+    func testRealFixtureFilterCycles() async {
+        let model = makeModel(FixtureCatService())
+        model.start()
+        await model.waitForIdle()                 // milo (all)
+        model.select(.tabby); await model.waitForIdle()
+        XCTAssertEqual(model.currentCat?.id, "milo")
+        model.next(); await model.waitForIdle()
+        XCTAssertEqual(model.currentCat?.id, "leo")
+        model.next(); await model.waitForIdle()
+        XCTAssertEqual(model.currentCat?.id, "milo")
+        model.select(.siamese); await model.waitForIdle()
+        XCTAssertEqual(model.currentCat?.id, "luna")
+        model.next(); await model.waitForIdle()
+        XCTAssertEqual(model.currentCat?.id, "luna")
+    }
 }

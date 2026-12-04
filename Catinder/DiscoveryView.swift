@@ -6,11 +6,32 @@ struct DiscoveryView: View {
 
     var body: some View {
         VStack(spacing: 24) {
+            breedPicker
             Spacer()
             content
             Spacer()
         }
         .padding()
+    }
+
+    private var breedPicker: some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                ForEach(BreedFilter.allCases, id: \.self) { option in
+                    Button(option.rawValue.capitalized) { model.select(option) }
+                        .buttonStyle(.bordered)
+                        .tint(model.filter == option ? .accentColor : .gray)
+                        .disabled(model.isLoading)
+                        .accessibilityIdentifier("breed.\(option.rawValue)")
+                        .accessibilityAddTraits(model.filter == option ? .isSelected : [])
+                }
+            }
+            Text("Filter: \(model.filter.rawValue)")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("breed.selection")
+                .accessibilityValue(model.filter.rawValue)
+        }
     }
 
     @ViewBuilder

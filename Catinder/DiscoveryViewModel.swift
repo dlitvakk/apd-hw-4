@@ -37,6 +37,16 @@ final class DiscoveryViewModel {
         request()
     }
 
+    var filter: BreedFilter { settings.filter }
+
+    /// Switches breed filter and requests a cat for it. Ignored while a request is
+    /// pending (single request in flight) or when the filter is already active.
+    func select(_ newFilter: BreedFilter) {
+        guard task == nil, newFilter != settings.filter else { return }
+        settings.filter = newFilter
+        request()
+    }
+
     func next() { request() }
     func retry() { request() }
 

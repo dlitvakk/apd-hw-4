@@ -20,9 +20,9 @@
 - [x] 4.2 UI test: add, relaunch, remove, relaunch
 
 ## 5. Bonus: breed filter
-- [ ] 5.1 `breed.*` controls + `breed.selection` value
-- [ ] 5.2 Filter-aware next/retry; persist filter; reset -> `all`
-- [ ] 5.3 UI tests for tabby cycle (milo, leo, milo), siamese (luna), persistence
+- [x] 5.1 `breed.*` controls + `breed.selection` value
+- [x] 5.2 Filter-aware next/retry; persist filter; reset -> `all`
+- [x] 5.3 UI tests for tabby cycle (milo, leo, milo), siamese (luna), persistence
 
 ## 6. Evidence & verification
 - [ ] 6.1 Fill `PLAN.md` and `AGENT_WORKLOG.md` (>=100 non-whitespace chars each)
