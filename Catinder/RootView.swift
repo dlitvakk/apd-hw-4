@@ -22,6 +22,8 @@ struct RootView: View {
             }
             .padding(.vertical, 8)
         }
+        .background(Theme.background)
+        .tint(Theme.pink)
     }
 
     private func navButton(_ title: String, _ target: Screen, id: String) -> some View {

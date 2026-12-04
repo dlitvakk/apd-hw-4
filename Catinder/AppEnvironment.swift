@@ -1,7 +1,7 @@
 import Foundation
 
 /// Launch configuration derived from environment variables.
-struct LaunchConfig: Equatable {
+nonisolated struct LaunchConfig: Equatable {
     var scenario: String?
     var reset: Bool
 
@@ -21,9 +21,10 @@ struct AppEnvironment {
     let settings: SettingsStore
 
     init(
-        config: LaunchConfig = LaunchConfig(environment: ProcessInfo.processInfo.environment),
+        config: LaunchConfig? = nil,
         defaults: UserDefaults = .standard
     ) {
+        let config = config ?? LaunchConfig(environment: ProcessInfo.processInfo.environment)
         if config.reset {
             FavoritesStore.clear(in: defaults)
             SettingsStore.clear(in: defaults)

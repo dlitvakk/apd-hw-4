@@ -27,6 +27,7 @@ struct FavoritesView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 44, height: 44)
+                .foregroundStyle(Theme.pink)
             VStack(alignment: .leading) {
                 Text(cat.id).font(.headline)
                 Text(cat.breedName).font(.subheadline).foregroundStyle(.secondary)
@@ -37,7 +38,7 @@ struct FavoritesView: View {
                 .accessibilityIdentifier("favorite.remove.\(cat.id)")
         }
         .padding()
-        .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+        .background(Theme.softPink, in: RoundedRectangle(cornerRadius: 12))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("favorite.\(cat.id)")
         .accessibilityValue(cat.id)

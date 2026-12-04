@@ -47,6 +47,7 @@ struct DiscoveryView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 160, height: 160)
+                    .foregroundStyle(Theme.pink)
                     .accessibilityIdentifier("cat.image")
                 Text(cat.id)
                     .font(.title)
