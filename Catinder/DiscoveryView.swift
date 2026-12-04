@@ -21,7 +21,6 @@ struct DiscoveryView: View {
                     Button(option.rawValue.capitalized) { model.select(option) }
                         .buttonStyle(.bordered)
                         .tint(model.filter == option ? .accentColor : .gray)
-                        .disabled(model.isLoading)
                         .accessibilityIdentifier("breed.\(option.rawValue)")
                         .accessibilityAddTraits(model.filter == option ? .isSelected : [])
                 }

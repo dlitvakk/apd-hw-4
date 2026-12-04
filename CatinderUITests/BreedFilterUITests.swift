@@ -23,10 +23,7 @@ final class BreedFilterUITests: XCTestCase {
     }
 
     private func select(_ app: XCUIApplication, _ filter: String, shows cat: String) {
-        let button = el(app, "breed.\(filter)")
-        expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)
-        waitForExpectations(timeout: 5)
-        button.tap()
+        el(app, "breed.\(filter)").tap()
         XCTAssertEqual(el(app, "breed.selection").value as? String, filter)
         waitForName(app, cat)
     }
@@ -80,5 +77,16 @@ final class BreedFilterUITests: XCTestCase {
         el(app, "favorite.remove.luna").tap()
         XCTAssertFalse(el(app, "favorite.luna").exists)
         XCTAssertTrue(el(app, "favorite.milo").exists)
+    }
+
+    func testSelectDuringFirstLoadIsAccepted() {
+        let app = launch(reset: true)
+        XCTAssertTrue(el(app, "breed.tabby").waitForExistence(timeout: 5))
+        el(app, "breed.tabby").tap()           // while first request may be pending
+        XCTAssertEqual(el(app, "breed.selection").value as? String, "tabby")
+        let name = el(app, "cat.name")
+        XCTAssertTrue(name.waitForExistence(timeout: 8))
+        waitForName(app, "milo")
+        XCTAssertEqual(el(app, "breed.selection").value as? String, "tabby")
     }
 }

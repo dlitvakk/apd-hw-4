@@ -149,17 +149,35 @@ final class DiscoveryViewModelTests: XCTestCase {
         XCTAssertEqual(SettingsStore(defaults: defaults).filter, .siamese)
     }
 
-    func testSelectIgnoredWhileLoadingOrSameFilter() async {
+    func testSelectWhileLoadingUpdatesFilterAndQueuesOneRequest() async {
+        let service = StubService()
+        service.results = [.success(milo), .success(luna)]
+        let model = makeModel(service)
+        model.start()                          // request 1 (all) in flight
+        model.select(.tabby)                   // accepted immediately
+        model.select(.siamese)                 // last one wins
+        XCTAssertEqual(model.filter, .siamese)
+        await Task.yield()
+        XCTAssertEqual(service.calls, [nil])   // still one in flight
+        service.finishPending()
+        await model.waitForIdle()              // first request done, follow-up scheduled
+        await Task.yield()
+        XCTAssertEqual(service.calls, [nil, "siamese"])  // one follow-up, new filter
+        XCTAssertEqual(model.state, .loading)  // stale result not shown
+        service.finishPending()
+        await model.waitForIdle()
+        XCTAssertEqual(model.currentCat, luna)
+    }
+
+    func testSelectSameFilterIgnored() async {
         let service = StubService()
         service.results = [.success(milo)]
         let model = makeModel(service)
         model.start()
-        model.select(.tabby)                 // loading -> ignored
-        XCTAssertEqual(model.filter, .all)
         await Task.yield()
         service.finishPending()
         await model.waitForIdle()
-        model.select(.all)                   // same filter -> ignored
+        model.select(.all)
         XCTAssertEqual(service.calls.count, 1)
     }
 

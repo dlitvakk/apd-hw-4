@@ -28,3 +28,11 @@ The active filter SHALL persist across relaunch; `CATINDER_RESET=1` SHALL restor
 
 ### Requirement: Favorites unaffected
 Switching filters SHALL NOT change favorites; a filtered cat SHALL be savable and removable.
+
+### Requirement: Selection during a pending request
+Selecting a filter while a request is pending SHALL update `breed.selection` immediately and SHALL result in exactly one follow-up request for the new filter after the pending one finishes; the stale result SHALL NOT be shown.
+
+#### Scenario: Tap during first load
+- WHEN `breed.tabby` is tapped while the first request is pending
+- THEN `breed.selection` is `tabby` at once
+- AND the cat shown afterwards is `milo` (first tabby result)

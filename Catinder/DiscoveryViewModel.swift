@@ -17,6 +17,7 @@ final class DiscoveryViewModel {
     @ObservationIgnored private let settings: SettingsStore
     @ObservationIgnored private var hasStarted = false
     @ObservationIgnored private var task: Task<Void, Never>?
+    @ObservationIgnored private var requestAfterCurrent = false
 
     init(service: CatService, settings: SettingsStore) {
         self.service = service
@@ -39,12 +40,17 @@ final class DiscoveryViewModel {
 
     var filter: BreedFilter { settings.filter }
 
-    /// Switches breed filter and requests a cat for it. Ignored while a request is
-    /// pending (single request in flight) or when the filter is already active.
+    /// Switches breed filter immediately and requests a cat for it. If a request is
+    /// already pending, one follow-up request for the new filter runs when it finishes
+    /// (so only one request is ever in flight). Ignored if the filter is already active.
     func select(_ newFilter: BreedFilter) {
-        guard task == nil, newFilter != settings.filter else { return }
+        guard newFilter != settings.filter else { return }
         settings.filter = newFilter
-        request()
+        if task == nil {
+            request()
+        } else {
+            requestAfterCurrent = true
+        }
     }
 
     func next() { request() }
@@ -58,13 +64,20 @@ final class DiscoveryViewModel {
         state = .loading
         let breedID = settings.filter.breedID
         task = Task { [service] in
+            var result: State
             do {
-                let cat = try await service.nextCat(breedID: breedID)
-                state = .loaded(cat)
+                result = .loaded(try await service.nextCat(breedID: breedID))
             } catch {
-                state = .error
+                result = .error
             }
             task = nil
+            if requestAfterCurrent {
+                // Filter changed meanwhile: drop this stale result, request for the new one.
+                requestAfterCurrent = false
+                request()
+            } else {
+                state = result
+            }
         }
     }
 }
