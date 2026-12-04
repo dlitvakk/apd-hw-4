@@ -14,7 +14,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let environment = AppEnvironment()
         let model = DiscoveryViewModel(service: environment.service, settings: environment.settings)
         let controller = UIHostingController(
-            rootView: DiscoveryView(model: model, favorites: environment.favorites)
+            rootView: RootView(model: model, favorites: environment.favorites)
         )
         model.start()
         window.rootViewController = controller

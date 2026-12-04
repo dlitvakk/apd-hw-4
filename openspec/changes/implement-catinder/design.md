@@ -12,7 +12,7 @@ RootView         discovery + favorites switcher, nav.* controls always enabled
 
 ## Decisions
 1. **SwiftUI hosted from the existing SceneDelegate** — keeps the starter's lifecycle wiring; minimal risk to the Xcode project.
-2. **Both screens stay alive (ZStack/opacity or kept view model)** so switching to favorites never cancels or restarts a request, and returning does not trigger a new one. The first request is fired once at launch from the view model, not from `onAppear`.
+2. **Screen state is owned outside the views** (view model + stores held by `RootView`; only the visible view is in the tree — hidden views via opacity/accessibilityHidden were still found by XCUITest) so switching to favorites never cancels or restarts a request, and returning does not trigger a new one. The first request is fired once at launch from the view model, not from `onAppear`.
 3. **Single-flight:** `DiscoveryViewModel` holds `state` and ignores `next/retry/select` when `state == .loading`; controls are also `.disabled` while loading. A filter change while loading is disabled too (simplest way to honour "one request in flight").
 4. **Service creation:** `AppEnvironment` creates a *new* `FixtureCatService(failFirst: scenario == "fail-first")` per launch; no scenario -> `failFirst: false`.
 5. **Persistence:** `[Cat]` encoded with `JSONEncoder` under one key; written on every mutation. `CATINDER_RESET=1` removes favorites and filter keys *before* any store is read. Never reset otherwise.

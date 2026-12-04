@@ -11,9 +11,9 @@
 - [x] 2.3 Disable next/favorite/retry while loading
 
 ## 3. Favorites & navigation
-- [ ] 3.1 `FavoritesView` (`favorites.empty`, `favorite.<id>`, `favorite.remove.<id>`)
-- [ ] 3.2 `RootView` with `nav.discovery` / `nav.favorites`, discovery selected first
-- [ ] 3.3 Wire `SceneDelegate` to host `RootView`
+- [x] 3.1 `FavoritesView` (`favorites.empty`, `favorite.<id>`, `favorite.remove.<id>`)
+- [x] 3.2 `RootView` with `nav.discovery` / `nav.favorites`, discovery selected first
+- [x] 3.3 Wire `SceneDelegate` to host `RootView`
 
 ## 4. Persistence
 - [ ] 4.1 Relaunch retains favorites; `CATINDER_RESET=1` clears
