@@ -2,9 +2,10 @@ import Foundation
 import Observation
 
 /// Persists the active breed filter.
-@MainActor
+// nonisolated: a plain data holder. Main-actor isolated deinit crashes the Swift 26.3
+// runtime when the object is freed from a synchronous context (e.g. unit tests).
 @Observable
-final class SettingsStore {
+nonisolated final class SettingsStore {
     static let key = "catinder.breedFilter"
 
     var filter: BreedFilter {

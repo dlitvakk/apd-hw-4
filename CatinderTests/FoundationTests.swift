@@ -77,7 +77,7 @@ final class FoundationTests: XCTestCase {
         XCTAssertFalse(LaunchConfig(environment: [:]).reset)
     }
 
-    func testResetClearsFavoritesAndFilter() {
+    func testResetClearsFavoritesAndFilter() async {
         let seed = FavoritesStore(defaults: defaults)
         seed.add(milo)
         SettingsStore(defaults: defaults).filter = .tabby
@@ -87,7 +87,7 @@ final class FoundationTests: XCTestCase {
         XCTAssertEqual(env.settings.filter, .all)
     }
 
-    func testNoResetKeepsData() {
+    func testNoResetKeepsData() async {
         FavoritesStore(defaults: defaults).add(milo)
         SettingsStore(defaults: defaults).filter = .tabby
 

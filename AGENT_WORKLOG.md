@@ -27,3 +27,8 @@ Unit tests: 21 passed. UI tests: 17 passed. See the end of this file for the fin
 ## Final run (2026-12-04)
 Command: `xcodebuild -project Catinder.xcodeproj -scheme Catinder -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath /tmp/catinder-derived -parallel-testing-enabled NO test`
 Result: TEST SUCCEEDED. 21 unit tests and 17 UI tests, 0 failures (Xcode 26.6, iPhone 17 simulator, iOS 26.5).
+
+## CI crash on Xcode 26.3 (fixed)
+GitHub Actions (Xcode 26.3) crashed the unit-test process with `malloc: pointer being freed was not allocated` in the synchronous `FoundationTests`, while Xcode 26.6 locally was fine and AddressSanitizer was clean. Xcode 26.3 and its iOS 26.3.1 simulator were installed locally to reproduce it. The crash report showed `swift_task_deinitOnExecutor...` → `TaskLocal::StopLookupScope` in the deinit of main-actor-isolated classes (`SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`), a Swift 26.3 runtime bug when such objects are freed from a synchronous context.
+Fix: `FavoritesStore` and `SettingsStore` are `nonisolated` (plain data holders), and the two tests that build an `AppEnvironment` (which owns the provided `FixtureCatService`, not editable) are `async`.
+Re-run on Xcode 26.3 with the iOS 26.3.1 simulator: 21 unit tests and 17 UI tests passed, no malloc errors.

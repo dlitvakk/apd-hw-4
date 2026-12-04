@@ -2,9 +2,10 @@ import Foundation
 import Observation
 
 /// Ordered, persistent set of favorite cats (earliest first).
-@MainActor
+// nonisolated: a plain data holder. Main-actor isolated deinit crashes the Swift 26.3
+// runtime when the object is freed from a synchronous context (e.g. unit tests).
 @Observable
-final class FavoritesStore {
+nonisolated final class FavoritesStore {
     static let key = "catinder.favorites"
 
     private(set) var cats: [Cat]
