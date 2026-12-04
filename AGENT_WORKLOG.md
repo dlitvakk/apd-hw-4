@@ -23,3 +23,7 @@ AI disclosure: this project was built with Claude Code (an AI coding agent) work
 
 ## Final results
 Unit tests: 21 passed. UI tests: 17 passed. See the end of this file for the final run of the exact README command.
+
+## Final run (2026-12-04)
+Command: `xcodebuild -project Catinder.xcodeproj -scheme Catinder -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath /tmp/catinder-derived -parallel-testing-enabled NO test`
+Result: TEST SUCCEEDED. 21 unit tests and 17 UI tests, 0 failures (Xcode 26.6, iPhone 17 simulator, iOS 26.5).
