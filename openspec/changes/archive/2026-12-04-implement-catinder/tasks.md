@@ -25,6 +25,6 @@
 - [x] 5.3 UI tests for tabby cycle (milo, leo, milo), siamese (luna), persistence
 
 ## 6. Evidence & verification
-- [ ] 6.1 Fill `PLAN.md` and `AGENT_WORKLOG.md` (>=100 non-whitespace chars each)
-- [ ] 6.2 Run the README `xcodebuild ... test` command; record results in worklog
-- [ ] 6.3 Archive change into `openspec/specs/`
+- [x] 6.1 Fill `PLAN.md` and `AGENT_WORKLOG.md` (>=100 non-whitespace chars each)
+- [x] 6.2 Run the README `xcodebuild ... test` command; record results in worklog
+- [x] 6.3 Archive change into `openspec/specs/`
