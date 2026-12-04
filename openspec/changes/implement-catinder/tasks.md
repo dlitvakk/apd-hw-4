@@ -16,8 +16,8 @@
 - [x] 3.3 Wire `SceneDelegate` to host `RootView`
 
 ## 4. Persistence
-- [ ] 4.1 Relaunch retains favorites; `CATINDER_RESET=1` clears
-- [ ] 4.2 UI test: add, relaunch, remove, relaunch
+- [x] 4.1 Relaunch retains favorites; `CATINDER_RESET=1` clears
+- [x] 4.2 UI test: add, relaunch, remove, relaunch
 
 ## 5. Bonus: breed filter
 - [ ] 5.1 `breed.*` controls + `breed.selection` value
