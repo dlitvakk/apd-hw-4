@@ -6,9 +6,9 @@
 - [x] 1.3 `SettingsStore`/`BreedFilter` + unit tests
 
 ## 2. Discovery
-- [ ] 2.1 `DiscoveryViewModel` state machine (single-flight, retry, next) + unit tests with a stub service
-- [ ] 2.2 `DiscoveryView` with identifiers `cat.loading/image/name/error/retry/next/favorite`
-- [ ] 2.3 Disable next/favorite/retry while loading
+- [x] 2.1 `DiscoveryViewModel` state machine (single-flight, retry, next) + unit tests with a stub service
+- [x] 2.2 `DiscoveryView` with identifiers `cat.loading/image/name/error/retry/next/favorite`
+- [x] 2.3 Disable next/favorite/retry while loading
 
 ## 3. Favorites & navigation
 - [ ] 3.1 `FavoritesView` (`favorites.empty`, `favorite.<id>`, `favorite.remove.<id>`)
